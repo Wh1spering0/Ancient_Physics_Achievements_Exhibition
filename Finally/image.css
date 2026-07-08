@@ -1,0 +1,562 @@
+body {
+    background-color: #E43;
+}
+
+.container {
+    width: 960px;
+    margin: 0 auto;
+}
+
+.container:after {
+    clear: both;
+    display: table;
+    content: '';
+}
+
+/* 扩大3倍的尺寸 */
+.bg-items {
+    padding: 20px;
+    width: 720px; /* 240px * 3 */
+    height: 480px; /* 160px * 3 */
+    margin: 20px;
+    background-color: white;
+    float: left;
+    cursor: pointer;
+    box-shadow: 3px 3px 5px 0px rgba(0,0,0,0.5);
+}
+
+.items {
+    width: 720px; /* 240px * 3 */
+    height: 480px; /* 160px * 3 */
+    position: relative;
+    overflow: hidden;
+    background-color: #102B46;
+}
+
+.details {
+    background-color: rgba(0,0,0,0.5);
+    width: 660px; /* 220px * 3 */
+    height: 420px; /* 140px * 3 */
+    padding: 30px; /* 10px * 3 */
+    top: 0;
+    left: 0;
+    font-family: georgia;
+    color: #fff;
+    opacity: 0;
+    transition: opacity .8s;
+}
+
+.details h3 {
+    margin-bottom: 60px; /* 20px * 3 */
+}
+
+.details h6 {
+    text-align: right;
+    margin-top: 120px; /* 40px * 3 */
+}
+
+.details p {
+    font-size: 42px; /* 14px * 3 */
+    font-style: italic;
+    text-align: center;
+    line-height: 60px; /* 20px * 3 */
+}
+
+.items:hover .details {
+    opacity: 1;
+    transition: opacity .2s .3s;
+}
+
+.items div {
+    position: absolute;
+}
+  
+  /* one */
+  
+  .one {
+    left   : 100%;
+    bottom : 100%;
+    width : inherit;
+    height: inherit;
+    background-color : #e43;
+    transition   : all .3s;
+  }
+  
+  .items:hover .one {
+    transition   : all .3s;
+    left   : 0;
+    bottom : 0;
+  }
+  
+  /* two */
+  
+  .two {
+    width : inherit;
+    height: inherit;
+    background-color : #e43;
+    transition   : all .3s;
+    left   : 0;
+    bottom : 100%;
+  }
+  
+  .items:hover .two {
+    transform : rotate(180deg);
+    left   : 0;
+    bottom : 0;
+    transition   : all .3s;
+  }
+  
+  /* three */
+  
+  .three {
+    left : 0;
+    top  : 0;
+    width : inherit;
+    height: inherit;
+    background-color : #e43;
+    transition   : all .3s;
+    transform: scale(0,0);
+  }
+  
+  .items:hover .three {
+    left : 0;
+    top  : 0;
+    transform : scale(1,1);	
+    transition : all .3s;
+  }
+  
+  /* four */
+  
+  .four {
+    width : inherit;
+    height: inherit;
+    background-color : #e43;
+    transition   : all .3s;
+    left : 0;
+    top  : 0;
+    transform: scale(0,0) rotate(0deg);
+  }
+  
+  .items:hover .four {
+    left : 0;
+    top  : 0;
+    transform: scale(1,1) rotate(1080deg);
+    transition   : all .3s;
+  }
+  
+  /* five */
+  
+  .tl5 {
+    border-top   : 161px solid #e43;
+    border-right : 241px solid transparent;
+    top  : -160px;
+    left : -240px;
+    transition   : all .3s;			
+  }
+  
+  .br5 {
+    border-bottom : 161px solid #e43;
+    border-left   : 241px solid transparent;
+    bottom : -160px;
+    right  : -240px;
+    transition   : all .3s;			
+  }
+  
+  .items:hover .tl5 {
+    top  : 0;
+    left : 0;
+    transition   : all .3s;
+  }
+  
+  .items:hover .br5 {
+    bottom : 0;
+    right  : 0;
+    transition   : all .3s;
+  }
+  
+  /* six */
+  
+  .tl6 {
+    width  : 120px;
+    height : 80px;
+    background-color: #e43;
+    top  : -80px;
+    left : -240px;
+    transition   : all .3s;			
+  }
+  
+  .tr6 {
+    width  : 120px;
+    height : 80px;
+    background-color: #e43;
+    top   : -80px;
+    right : -240px;
+    transition   : all .3s;			
+  }
+  
+  .br6 {
+    width  : 120px;
+    height : 80px;
+    background-color: #e43;
+    bottom: -80px;
+    right : -240px;
+    transition   : all .3s;
+  }
+  
+  .bl6 {
+    width  : 120px;
+    height : 80px;
+    background-color: #e43;
+    bottom : -80px;
+    left   : -240px;
+    transition   : all .3s;
+  }
+  
+  .items:hover .tl6 {
+    top  : 0;
+    left : 0;
+    transition   : all .3s;
+  }
+  
+  .items:hover .tr6 {
+    top   : 0;
+    right : 0;
+    transition   : all .3s;
+  }
+  
+  .items:hover .br6 {
+    bottom : 0;
+    right  : 0;
+    transition   : all .3s;
+  }
+  
+  .items:hover .bl6 {
+    bottom : 0;
+    left   : 0;
+    transition   : all .3s;
+  }
+  
+  /* seven */
+  
+  .seven {
+    width  : 240px;
+    height : 160px;
+    background-color : #e43;
+    opacity : 0;
+    transition   : all .3s;
+  }
+  
+  .items:hover .seven {
+    opacity    : 1;
+    transition : all .3s;
+  }
+  
+  /* eight */
+  
+  .eight {
+    top           : 30%;
+    left          : 10%;
+    border-right  :  100px solid transparent;
+    border-bottom :  70px  solid #e43;
+    border-left   :  100px solid transparent;
+    transform: rotate(35deg) scale(0,0);
+    transition : all .6s;
+  }
+  
+  .eight:before {
+    border-bottom: 80px solid #e43;
+    border-left  : 30px solid transparent;
+    border-right : 30px solid transparent;
+    position: absolute;
+    height: 0;
+    width: 0;
+    top: -45px;
+    left: -65px;
+    display: block;
+    content: '';
+    transform: rotate(-35deg);			   
+  }
+  
+  .eight:after {
+    position: absolute;
+    display: block;
+    color: #e43;
+    top: 3px;
+    left: -105px;
+    width: 0px;
+    height: 0px;
+    border-right: 100px solid transparent;
+    border-bottom: 70px solid #e43;
+    border-left: 100px solid transparent;
+    transform: rotate(-70deg);
+    content: '';
+  }
+  
+  .items:hover .eight {
+    transform: rotate(35deg) scale(3.5,3.5);
+    transition : all .6s;
+    
+  }
+  
+  /* nine */
+  
+  .nine {
+    width : 0;
+    height: 0;
+    top   : 50%;
+    left  : 50%;
+    background-color: #e43;
+    border-radius : 50%;
+    transition : all .3s;
+  }
+  
+  .items:hover .nine {
+    width : 340px;
+    height: 260px;
+    top   : -50px;
+    left  : -50px;
+    transition : all .6s;
+    
+  }
+  
+  /* ten */
+  
+  .ten {
+    width  : inherit;
+    height : 40px;
+    background-color: #e43;
+    left   : 100%;
+  }
+  
+  .ten.i {
+    top : 0;
+    transition : all .2s;
+  }
+  
+  .ten.ii {
+    top : 40px;
+    transition : all .4s;
+  }
+  
+  .ten.iii {
+    top : 80px;
+    transition : all .6s;
+  }
+  
+  .ten.iv {
+    top : 120px;
+    transition : all .8s;
+  }
+  
+  .items:hover .i {
+    left : 0;
+    transition : all .2s;			
+  }
+  
+  .items:hover .ii {
+    left : 0;
+    transition : all .4s;
+  }
+  
+  .items:hover .iii {
+    left : 0;
+    transition : all .6s;
+  }
+  
+  .items:hover .iv {
+    left : 0;
+    transition : all .8s;
+  }
+  
+  /* eleven */
+  
+  .eleven {
+    width  : inherit;
+    height : 40px;
+    background-color: #e43;
+    transition : all .3s;
+  }
+  
+  .eleven.i {
+    top : 0;
+    left : -100%;
+    
+  }
+  
+  .eleven.ii {
+    top : 40px;
+    left : 100%;
+  }
+  
+  .eleven.iii {
+    top : 80px;
+    left : -100%;
+  }
+  
+  .eleven.iv {
+    left : 100%;
+    top  : 120px;
+  }
+  
+  .items:hover .eleven {
+    left : 0;
+    transition : all .4s ;
+  }
+  
+  /* twelve */
+  
+  .twelve {
+    width  : inherit;
+    height : 40px;
+    background-color: #e43;
+    transition : all .3s;
+    top : -40px;
+  }
+  
+  .twelve.iv {
+    transition : all .1s;
+  }
+  
+  .twelve.iii {
+    transition : all .1s .1s;
+  }
+  
+  .twelve.ii {
+    transition : all .1s .2s;
+  }
+  
+  .twelve.i {
+    transition : all .1s .3s;
+  }
+  
+  .items:hover .twelve.i {
+    top : 120px;
+    transition : all .2s;
+  }
+  
+  .items:hover .twelve.ii {
+    top : 80px;
+    transition : all .2s .2s ;
+  }
+  
+  .items:hover .twelve.iii {
+    top : 40px;
+    transition : all .2s .4s ;
+  }
+  
+  .items:hover .twelve.iv {
+    top : 0px;
+    transition : all  .2s .6s;
+  }
+  
+  /* thirteen */
+  
+  .thirteen-r , .thirteen-l{
+    width : 120px;
+    height: inherit;
+    background-color : #e43;
+    top : 0;
+    transition : all .3s;
+  }
+  
+  .thirteen-r {
+    left : 100%;
+  }
+  
+  .thirteen-l {
+    right : 100%;
+  }
+  
+  .items:hover .thirteen-r {
+    transition : all .3s;
+    left : 0;
+  }
+  
+  .items:hover .thirteen-l {
+    transition : all .3s;
+    right : 0;
+  }
+  
+  /* fourteen */
+  
+  .fourteen-r , .fourteen-l{
+    width : 120px;
+    height: inherit;
+    background-color : #e43;
+    top : 0;
+    transition : all .3s;
+  }
+  
+  .fourteen-r {
+    left : 100%;
+  }
+  
+  .fourteen-l {
+    right : 100%;
+  }
+  
+  .items:hover .fourteen-r {
+    transition : all .3s;
+    left : 50%;
+  }
+  
+  .items:hover .fourteen-l {
+    transition : all .3s;
+    right : 50%;
+  }
+  
+  /* fifteen */
+  
+  .t {
+    border-style : solid;
+    border-width : 80px 120px 0 120px;			
+    border-color : #e43 transparent transparent transparent;
+    transition   : all .3s;
+    top : -80px;
+  }
+  
+  .r {
+    border-style : solid;
+    border-width : 80px 120px 80px 0;	
+    border-color : transparent #e43 transparent transparent;
+    right : -120px;
+    transition   : all .3s;
+  }
+  
+  .b {
+    border-style : solid;
+    border-width : 0 120px 80px 120px;
+    border-color : transparent transparent #e43 transparent;
+    bottom : -80px;
+    transition   : all .3s;
+  }
+  
+  .l {
+    border-style : solid;
+    border-width : 80px 0 80px 120px;	
+    border-color : transparent transparent transparent #e43;
+    left : -120px;
+    transition   : all .3s;
+  }
+  
+  
+  .items:hover .t {
+    top : 0px;
+    transition : all .3s;
+  }
+  
+  .items:hover .r {
+    right : 0px;
+    transition : all .3s;
+  }
+  
+  .items:hover .b {
+    bottom : 0px;
+    transition : all .3s;
+  }
+  
+  .items:hover .l {
+    left : 0px;
+    transition : all .3s;
+  }
+  

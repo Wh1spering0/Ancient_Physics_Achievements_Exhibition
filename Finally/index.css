@@ -1,0 +1,123 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family:'楷体';
+    display: flex;
+    align-items:center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-image: url(images/background.png);
+    background-size: cover;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    width: 70vw;
+    height: 50vh;
+    align-items: center;
+    justify-content: center;
+}
+
+.panel {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 80vh;
+    border-radius: 10px;
+    cursor: pointer;
+    flex: 0.5;
+    margin: 10px;
+    position: relative;
+    transition: all 700ms ease-in;
+}
+
+.panel h1 {
+    font-size:30px;
+    color:rgb(255, 204, 0);
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    margin: 0;
+    opacity: 0;
+}
+
+.black-text{
+    color: black;
+}
+
+.panel.active {
+    flex: 5;
+}
+
+.panel.active h1 {
+    opacity: 1;
+    transition: opacity 0.3s ease-in 0.4s;
+    color: rgb(255, 255, 255);
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 100vw;
+    }
+    .panel:nth-of-type(4),
+    .panel:nth-of-type(5) {
+        display: none;
+    }
+}
+
+.panel:last-child h1 {
+    color: rgb(0, 0, 0);
+}
+
+.panel:nth-child(2) h1 {
+    color: black;
+}
+
+.main-title {
+    position: absolute; 
+    top: 0px;
+    margin: 10px;
+    border: 0px;
+    font-size: 50px; 
+    color: rgb(68, 207, 41); 
+    text-align: center;
+    z-index: 10; 
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+}
+
+.tixing-note {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    color: rgb(0, 0, 0);
+    text-align: center;
+    z-index: 10;
+}
+
+ #button1 {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    color: #000000;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 2px solid #000000;
+    background: #fefefe;
+    box-shadow: 3px 3px #000000;
+    cursor: pointer;
+    margin: 35px 0;
+
+  }
+  
+  #button1:active {
+    box-shadow: none;
+    transform: translate(3px, 3px);
+  }

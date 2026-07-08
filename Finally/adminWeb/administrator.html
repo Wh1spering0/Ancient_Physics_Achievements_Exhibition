@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员页面</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            min-height: 100vh;
+            display: flex;
+            font-family: Arial, sans-serif;
+        }
+        nav{
+            width: 200px;
+            background-color: #333;
+            color: white;
+            padding: 20px;
+        }
+        nav ul{
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        nav ul li{
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        nav ul li:hover{
+            background-color: #555;
+        }
+      .main-content{
+            flex: 1;
+            padding: 20px;
+            background-image: url('../images/admin.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+        }
+        h1{
+            margin-bottom: 20px;
+            color: #04FEF6;
+        }
+        p{
+            color: white;
+            margin-bottom: 20px;
+        }
+      .content-section{
+            display: none;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1;
+        }
+      .show{
+            display: block;
+        }
+        h2{
+            color: green;
+            font-size:30px;
+        }
+      .profile-container{
+            display: flex;
+            flex-direction: column; 
+            align-items: flex-start; 
+            margin-bottom: 20px;
+        }
+      .upload-btn{
+            padding: 5px 10px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+      .username{
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+      .bio{
+            width: 100%;
+            height:40%;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            resize: none;
+        }
+      .edit-btn{
+            padding: 5px 10px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        span{
+            font-size:50px;
+            color:white;
+        }
+      .user-table{
+            width: 100%;
+            border-collapse: collapse;
+        }
+      .user-table th,.user-table td{
+            border: 1px solid white;
+            padding: 8px;
+            color: white;
+        }
+        p{
+            color:#EFC3CA;
+            font-size:40px;
+        }
+        #user_comments{
+            width:20%;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li id="homePage">首页</li>
+            <li id="personalInfo">个人信息</li>
+            <li id="userInfo">用户信息</li>
+            <li id="commentSection">评论区</li>
+        </ul>
+    </nav>
+    <div class="main-content">
+        <h1>欢迎来到管理员界面</h1>
+        <p id="defaultMessage">请点击左侧选择您想要查询的信息</p>
+        <div id="personalInfoContent" class="content-section">
+            <h2>个人信息内容</h2>
+            <div class="profile-container">
+                <span>管理员用户名：</span>
+                <span id="usernameDisplay"></span> 
+                <br> 
+                <span>管理员邮箱：</span>
+                <span id="emailDisplay"></span> 
+            </div>
+            <span>简介：</span>
+            <textarea class="bio" placeholder="请输入简介"></textarea>
+            <button type="button" class="edit-btn" onclick="updateBio()">修改简介</button>
+        </div>
+        <div id="userInfoContent" class="content-section">
+            <h2>用户信息内容</h2>
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>用户名</th>
+                        <th>密码</th>
+                        <th>邮箱</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    <!-- 这里将通过 JavaScript 动态添加用户信息 -->
+                </tbody>
+            </table>
+        </div>
+        <div id="commentSectionContent" class="content-section">
+            <h2>评论区内容</h2>
+            <table class="user-table" id="commentTable">
+                <thead>
+                    <tr>
+                        <th id="user_comments">用户名</th>
+                        <th>评论内容</th>
+                        <th>评论时间</th> 
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="commentTableBody">
+                    <!-- 这里将通过 JavaScript 动态添加评论信息 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        //获取导航栏中的各个元素
+        const homePageElement = document.getElementById('homePage');
+        const personalInfoElement = document.getElementById('personalInfo');
+        const userInfoElement = document.getElementById('userInfo');
+        const commentSectionElement = document.getElementById('commentSection');
+        //获取各个内容区域元素
+        const personalInfoContent = document.getElementById('personalInfoContent');
+        const userInfoContent = document.getElementById('userInfoContent');
+        const commentSectionContent = document.getElementById('commentSectionContent');
+        //获取默认提示信息元素
+        const defaultMessage = document.getElementById('defaultMessage');
+        //为首页元素添加点击事件监听器
+        homePageElement.addEventListener('click', function (){
+            window.location.href = 'admin_index.html';
+        });
+        //为个人信息元素添加点击事件监听器
+        personalInfoElement.addEventListener('click', function (){
+            //隐藏默认提示信息
+            defaultMessage.style.display = 'none';
+            //隐藏其他内容区域
+            userInfoContent.style.display = 'none';
+            commentSectionContent.style.display = 'none';
+            //显示个人信息内容区域
+            personalInfoContent.style.display = 'block';
+            //加载管理员信息（用户名、头像、简介等）
+            loadAdminInfo();
+        });
+        //为用户信息元素添加点击事件监听器
+        userInfoElement.addEventListener('click', function (){
+            //隐藏默认提示信息
+            defaultMessage.style.display = 'none';
+            //隐藏其他内容区域
+            personalInfoContent.style.display = 'none';
+            commentSectionContent.style.display = 'none';
+            //显示用户信息内容区域
+            userInfoContent.style.display = 'block';
+            //加载用户信息
+            loadUserInfo();
+        });
+        //为评论区元素添加点击事件监听器
+        commentSectionElement.addEventListener('click', function (){
+            //隐藏默认提示信息
+            defaultMessage.style.display = 'none';
+            //隐藏其他内容区域
+            personalInfoContent.style.display = 'none';
+            userInfoContent.style.display = 'none';
+            //显示评论区内容区域
+            commentSectionContent.style.display = 'block';
+            //加载评论信息
+            loadCommentInfo();
+        });
+
+
+        function loadAdminInfo(){
+            //创建 XMLHttpRequest 对象
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'load_admin_info.php', true);
+            xhr.onreadystatechange = function (){
+                if (xhr.readyState === 4 && xhr.status === 200){
+                    const adminInfo = JSON.parse(xhr.responseText);
+                    const usernameElement = document.getElementById('usernameDisplay'); //获取用户名显示元素
+                    const emailElement = document.getElementById('emailDisplay');       //获取邮箱显示元素
+                    const avatarBox = document.getElementById('avatar-box');
+                    const bioElement = document.querySelector('.bio');
+                    usernameElement.textContent = adminInfo.admin_username;             //设置用户名
+                    emailElement.textContent = adminInfo.admin_email;                   //设置邮箱
+                    if (adminInfo.avatar_path){
+                        avatarBox.style.backgroundImage = `url('${adminInfo.avatar_path}')`;
+                        avatarBox.style.backgroundSize = 'cover';
+                    }
+                    bioElement.value = adminInfo.bio;
+                }
+            };
+            xhr.send();
+        }
+
+        function loadUserInfo(){
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'load_user_info.php', true);
+            xhr.onreadystatechange = function (){
+                if (xhr.readyState === 4 && xhr.status === 200){
+                    const userInfo = JSON.parse(xhr.responseText);
+                    const userTableBody = document.getElementById('userTableBody');
+                    userTableBody.innerHTML = ''; 
+                    for (let i = 0; i < userInfo.length; i++){
+                        const user = userInfo[i];
+                        const row = document.createElement('tr');
+                        const usernameCell = document.createElement('td');
+                        const passwordCell = document.createElement('td');
+                        const emailCell = document.createElement('td');
+                        const actionCell = document.createElement('td');
+                        const deleteBtn = document.createElement('button');
+                        const resetBtn = document.createElement('button');
+                        usernameCell.textContent = user.username;
+                        passwordCell.textContent = user.password;
+                        emailCell.textContent = user.email;
+                        deleteBtn.textContent = '删除';
+                        resetBtn.textContent = '重置密码';
+                        deleteBtn.onclick = function(){
+                            deleteUser(user.username);
+                        };
+                        resetBtn.onclick = function(){
+                            resetPassword(user.username);
+                        };
+                        actionCell.appendChild(deleteBtn);
+                        actionCell.appendChild(resetBtn);
+                        row.appendChild(usernameCell);
+                        row.appendChild(passwordCell);
+                        row.appendChild(emailCell);
+                        row.appendChild(actionCell);
+                        userTableBody.appendChild(row);
+                    }
+                }
+            };
+            xhr.send();
+        }
+
+        function loadCommentInfo(){
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'load_comment_info.php', true);
+            xhr.onreadystatechange = function (){
+                if (xhr.readyState === 4 && xhr.status === 200){
+                    const commentInfo = JSON.parse(xhr.responseText);
+                    const commentTableBody = document.getElementById('commentTableBody');
+                    commentTableBody.innerHTML = '';
+                    for (let i = 0; i < commentInfo.length; i++){
+                        const comment = commentInfo[i];
+                        const row = document.createElement('tr');
+                        const usernameCell = document.createElement('td');
+                        const commentCell = document.createElement('td');
+                        const commentTimeCell = document.createElement('td'); 
+                        const actionCell = document.createElement('td');
+                        const deleteBtn = document.createElement('button');
+                        usernameCell.textContent = comment.username;
+                        commentCell.textContent = comment.comment_text;
+                        commentTimeCell.textContent = comment.comment_time; 
+                        deleteBtn.textContent = '删除';
+                        deleteBtn.onclick = function(){
+                            deleteComment(comment.id);
+                        };
+                        actionCell.appendChild(deleteBtn);
+                        row.appendChild(usernameCell);
+                        row.appendChild(commentCell);
+                        row.appendChild(commentTimeCell); 
+                        row.appendChild(actionCell);
+                        commentTableBody.appendChild(row);
+                    }
+                }
+            };
+            xhr.send();
+        }
+
+        function updateBio(){
+            const bio = document.querySelector('.bio').value;
+            //创建 XMLHttpRequest 对象用于发送修改简介的请求
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', 'update_bio.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onreadystatechange = function (){
+                if (xhr.readyState === 4 && xhr.status === 200){
+                    alert('简介修改成功');
+                    loadAdminInfo();
+                }
+            };
+            xhr.send('bio=' + encodeURIComponent(bio));
+        }
+
+        function deleteUser(username){
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', 'delete_user.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onreadystatechange = function (){
+                if (xhr.readyState === 4 && xhr.status === 200){
+                    alert('用户删除成功');
+                    loadUserInfo();
+                }
+            };
+            xhr.send('username=' + encodeURIComponent(username));
+        }
+
+        function resetPassword(username){
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', 'reset_password.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onreadystatechange = function (){
+                if (xhr.readyState === 4 && xhr.status === 200){
+                    alert('密码重置成功');
+                    loadUserInfo();
+                }
+            };
+            xhr.send('username=' + encodeURIComponent(username));
+        }
+
+        function deleteComment(commentId){
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', 'delete_comment.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onreadystatechange = function (){
+                if (xhr.readyState === 4 && xhr.status === 200){
+                    alert('评论删除成功');
+                    loadCommentInfo();
+                }
+            };
+            xhr.send('comment_id=' + encodeURIComponent(commentId));
+        }
+
+        window.onload = function() {
+            loadAdminInfo();
+        }
+    </script>
+</body>
+</html>

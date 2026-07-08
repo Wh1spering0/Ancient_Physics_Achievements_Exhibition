@@ -1,0 +1,125 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 楷体, sans-serif;
+}
+/* =============导航栏========== */
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* 设置header的基本样式 */
+header {
+    background-color: #333;
+    color: white;
+    padding: 15px 20px;
+}
+
+/* 使用Flexbox布局导航栏 */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+}
+
+nav ul li {
+    padding: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: rgb(249, 249, 249);
+    font-size: 20px;
+}
+
+#musicbutton {
+    position: flex;
+    font-size: 1.5rem;
+    color: #000000;
+    text-transform: uppercase;
+    border-radius: 10px;
+    border: 2px solid #000000;
+    background: #fefefe;
+    box-shadow: 3px 3px #000000;
+    cursor: pointer;
+  }
+  #musicbutton a{
+    text-decoration: none;
+  }
+  
+  #musicbutton:active {
+    box-shadow: none;
+    transform: translate(3px, 3px);
+  }
+
+
+@media (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    nav ul li {
+        text-align: center;
+        padding: 10px 0;
+    }
+}
+
+/* ==========网页整体 */
+.shell {
+    height: 100vh;
+    perspective: 2px;
+    overflow-x:hidden ;
+}
+
+.shell div {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    letter-spacing: 2px;
+
+}
+
+.text h2 a {
+    text-decoration:none;
+}
+
+
+.image {
+    transform: translateZ(-1px) scale(1.6);
+    background-size:contain;
+    height: 100vh;
+    z-index: -1;
+
+}
+
+.text {
+    height: 45vh;
+    background-color: rgb(255, 255, 255);
+}
+
+.text h2{
+    color: black;
+}
+
+.heading {
+    z-index: -1;
+    transform: translateY(-30vh) translateZ(1px);
+    color: #ada6fc;
+    font-size: 20px;
+}
+

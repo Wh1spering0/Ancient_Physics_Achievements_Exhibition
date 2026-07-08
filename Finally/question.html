@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国古代物理成就问答</title>
+    <link rel="stylesheet" href="css/question.css">
+</head>
+<body>
+	<header>
+        <nav>
+            <div class="brand">中国古代物理成就网站</div>
+            <audio id="audio" src="music/蓝云木 - 梦回长安.mp3" preload="auto"></audio>
+            <button id="musicbutton" onclick="togglePlay()" >播放/暂停音乐</button>
+            <!-- 新增元素用于显示用户名 -->
+            <div id="username-display"></div>
+            <ul>
+                <li><a href="main.html">首页</a></li>
+                <li><a href="video.html">视频小游戏</a></li>
+                <li><a href="image.html">照片墙</a></li>
+                <li><a href="question.html">知识问答</a></li>
+                <li><a href="https://www.chnmuseum.cn/">了解更多</a></li>
+                <li><a href="AncientPhysics.html">退出登录</a></li>
+            </ul>
+        </nav>
+    </header>
+
+	<div class="container">
+        <h1>中国古代物理成就问答</h1>
+        <div id="question-container">
+            <div id="question">加载中...</div>
+            <ul id="choices" class="choices-list"></ul>
+        </div>
+        <button id="nextQuestion" class="next-question-btn">下一题</button>
+        <button id="viewScore" class="view-score-btn" style="display: none;">错题查看</button>
+        <div id="score" class="score"></div>
+        <div id="wrong-questions" class="wrong-questions"></div>
+    </div>
+ 
+	<div>
+        <button id="button"><a href="question.html">重做</a></button>
+    </div>
+    
+</body>
+<script src="js/jquery-3.4.1.min.js"></script>
+	<script src="js/question.js"></script>
+    <Script src="js/main.js"></Script>
+</html>

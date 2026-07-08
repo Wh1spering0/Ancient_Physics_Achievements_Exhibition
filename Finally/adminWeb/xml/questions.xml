@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+<question>
+    <text>古代中国的“日晷”是利用哪种物理现象来计时的？</text>
+    <choices>
+        <choice correct="false">热胀冷缩</choice>
+        <choice correct="true">光的直线传播</choice>
+        <choice correct="false">地球自转</choice>
+        <choice correct="false">潮汐现象</choice>
+    </choices>
+</question>
+<question>
+    <text>中国古代的“候风地动仪”是用来检测什么的？</text>
+    <choices>
+        <choice correct="false">风向</choice>
+        <choice correct="true">地震</choice>
+        <choice correct="false">气候变化</choice>
+        <choice correct="false">地磁场变化</choice>
+    </choices>
+</question>
+
+<question>
+    <text>以下哪位中国古代科学家对声学有研究？</text>
+    <choices>
+        <choice correct="false">鲁班</choice>
+        <choice correct="true">墨子</choice>
+        <choice correct="false">韩非子</choice>
+        <choice correct="false">孙子</choice>
+    </choices>
+</question>
+
+<question>
+    <text>中国古代的“造纸术”中，纸的制作涉及到哪种物理变化？</text>
+    <choices>
+        <choice correct="false">化学变化</choice>
+        <choice correct="true">物理变化</choice>
+        <choice correct="false">生物变化</choice>
+        <choice correct="false">核变化</choice>
+    </choices>
+</question>
+
+<question>
+    <text>古代中国的“火药”是由哪三种主要成分组成的？</text>
+    <choices>
+        <choice correct="true">硫磺、木炭、硝石</choice>
+        <choice correct="false">硫磺、木炭、磷</choice>
+        <choice correct="false">硫磺、硝石、磷</choice>
+        <choice correct="false">木炭、硝石、磷</choice>
+    </choices>
+</question>
+<!-- ======================================== -->
+    <question>
+        <text>中国古代四大发明之一的指南针，最早出现在哪个朝代？</text>
+        <choices>
+            <choice correct="false">夏朝</choice>
+            <choice correct="false">商朝</choice>
+            <choice correct="true">汉朝</choice>
+            <choice correct="false">元朝</choice>
+        </choices>
+    </question>
+    <question>
+        <text>中国古代哪位科学家提出了“地圆说”？</text>
+        <choices>
+            <choice correct="false">孔子</choice>
+            <choice correct="true">张衡</choice>
+            <choice correct="false">孟子</choice>
+            <choice correct="false">荀子</choice>
+        </choices>
+    </question>
+    <question>
+        <text>中国古代的“水运仪象台”是由哪位科学家发明的？</text>
+        <choices>
+            <choice correct="false">鲁班</choice>
+            <choice correct="true">苏颂</choice>
+            <choice correct="false">墨子</choice>
+            <choice correct="false">郭守敬</choice>
+        </choices>
+    </question>
+    <question>
+        <text>中国古代的“候风地动仪”是用来做什么的？</text>
+        <choices>
+            <choice correct="false">测量风速</choice>
+            <choice correct="true">检测地震</choice>
+            <choice correct="false">测量温度</choice>
+            <choice correct="false">测量湿度</choice>
+        </choices>
+    </question>
+    <question>
+        <text>《梦溪笔谈》中记录了哪种光学现象？</text>
+        <choices>
+            <choice correct="false">光的折射</choice>
+            <choice correct="false">光的反射</choice>
+            <choice correct="true">小孔成像</choice>
+            <choice correct="false">光的散射</choice>
+        </choices>
+    </question>
+    <!-- =================================== -->
+    <question>
+    <text>中国古代四大发明之一，与物理学中的浮力原理相关的是？</text>
+    <choices>
+        <choice correct="false">造纸术</choice>
+        <choice correct="true">印刷术</choice>
+        <choice correct="false">火药</choice>
+        <choice correct="false">指南针</choice>
+    </choices>
+</question>
+
+<question>
+    <text>以下哪位中国古代科学家提出了“地圆说”？</text>
+    <choices>
+        <choice correct="false">祖冲之</choice>
+        <choice correct="true">沈括</choice>
+        <choice correct="false">张衡</choice>
+        <choice correct="false">郭守敬</choice>
+    </choices>
+</question>
+
+<question>
+    <text>中国古代的“司南”是利用哪种物理现象制成的？</text>
+    <choices>
+        <choice correct="false">静电</choice>
+        <choice correct="true">磁力</choice>
+        <choice correct="false">重力</choice>
+        <choice correct="false">浮力</choice>
+    </choices>
+</question>
+
+<question>
+    <text>古代中国的“水运仪象台”是由哪位科学家设计的？</text>
+    <choices>
+        <choice correct="false">张衡</choice>
+        <choice correct="false">郭守敬</choice>
+        <choice correct="false">沈括</choice>
+        <choice correct="true">苏颂</choice>
+    </choices>
+</question>
+
+<question>
+    <text>中国古代的“浑天仪”是用来做什么的？</text>
+    <choices>
+        <choice correct="false">测量土地</choice>
+        <choice correct="true">观测天象</choice>
+        <choice correct="false">计算时间</choice>
+        <choice correct="false">导航定位</choice>
+    </choices>
+</question>
+<!-- =================================== -->
+</quiz>

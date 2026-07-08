@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js"></script>
+  <title>登录和注册</title>
+</head>
+
+<body>
+  <!-- 新增一个用于包裹导航栏按钮的div，设置绝对定位使其位于左上角 -->
+  <div class="header-nav">
+    <button class="tablink" onclick="openTab('user-login')">用户登录</button>
+    <button class="tablink" onclick="openTab('admin-login')">管理员登录</button>
+  </div>
+  <div id="main-content" class="container">
+    <!-- 初始默认显示用户登录相关内容 -->
+    <div id="user-login" class="tabcontent active">
+      <div class="user-tab-buttons">
+        <button class="user-tablink active" onclick="openUserTab('login')">登录</button>
+        <button class="user-tablink" onclick="openUserTab('register')">注册</button>
+      </div>
+      <div id="login" class="sub-tabcontent active">
+        <h2>登录</h2>
+        <form action="login.php" method="post">
+          <label for="login-username">用户名：</label>
+          <input type="text" id="login-username" name="login-username" placeholder="输入你的用户名" required><br>
+
+          <label for="login-password">密码:</label>
+          <input type="password" id="login-password" name="login-password" placeholder="输入你的密码" required><br>
+
+          <input type="submit" value="登录">
+        </form>
+      </div>
+      <div id="register" class="sub-tabcontent">
+        <h2>注册</h2>
+        <form action="register.php" method="post">
+          <label for="register-username">用户名:</label>
+          <input type="text" id="register-username" name="register-username" placeholder="输入你要创建的用户名" required><br>
+
+          <label for="register-password">密码：</label>
+          <input type="password" id="register-password" name="register-password" placeholder="输入你的密码" required><br>
+
+          <label for="register-email">邮箱:</label>
+          <input type="email" id="register-email" name="register-email" placeholder="输入你的邮箱" required><br>
+
+          <input type="submit" value="注册" onclick="return registerUser();">
+        </form>
+      </div>
+    </div>
+    <div id="admin-login" class="tabcontent">
+      <h2>管理员登录</h2>
+      <form action="admin-login.php" method="post">
+        <label for="admin-login-username">用户名：</label>
+        <input type="text" id="admin-login-username" name="admin-login-username" placeholder="输入管理员用户名" required><br>
+
+        <label for="admin-login-password">密码:</label>
+        <input type="password" id="admin-login-password" name="admin-login-password" placeholder="输入管理员密码" required><br>
+
+        <input type="submit" value="登录">
+      </form>
+    </div>
+  </div>
+  <div id="register-result"></div>
+</body>
+
+</html>

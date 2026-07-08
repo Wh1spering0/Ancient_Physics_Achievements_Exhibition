@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>古代物理成就视频</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0" />
+    <link rel="stylesheet" href="css/video.css">
+</head>
+<body id="body" onLoad="init();">
+    <h1 id="Hpost">游戏区</h1>
+    <form id="questionform" name="questionform" onSubmit="return endjigsaw();">
+        <input name="submitbut" type="submit" value="   " size="30"/>
+        <br>
+       <h2>游戏进度</h2>
+        <input  id="put" name="feedback" value="   " size="11" />
+    </form>
+    <video id="dance" loop="loop" preload="auto" controls="controls" autoplay>
+        <source src="videogame/video.mp4">
+    </video>
+
+    <button id="mybutton"><a href="main.html">返回首页</a></button>
+
+</body>
+<script src="js/video.js"></script>
+</html>

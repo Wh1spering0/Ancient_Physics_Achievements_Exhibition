@@ -1,0 +1,188 @@
+*{
+  margin: 0;
+  padding: 0;
+  font-family: 楷体, sans-serif;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f3a9a9;
+  margin: 0;
+  padding: 0;
+}
+
+#musicbutton {
+  position: flex;
+  font-size: 1.5rem;
+  color: #000000;
+  text-transform: uppercase;
+  border-radius: 10px;
+  border: 2px solid #000000;
+  background: #fefefe;
+  box-shadow: 3px 3px #000000;
+  cursor: pointer;
+}
+#musicbutton a{
+  text-decoration: none;
+}
+
+#musicbutton:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+/* =============导航栏========== */
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 设置header的基本样式 */
+header {
+  background-color: #333;
+  color: white;
+  padding: 15px 20px;
+}
+
+/* 使用Flexbox布局导航栏 */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+nav ul {
+  display: flex;
+}
+
+nav ul li {
+  padding: 0 15px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: rgb(249, 249, 249);
+  font-size: 20px;
+}
+
+@media (max-width: 600px) {
+  nav ul {
+      flex-direction: column;
+      width: 100%;
+  }
+
+  nav ul li {
+      text-align: center;
+      padding: 10px 0;
+  }
+}
+
+/* ================================== */
+
+.container {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 90px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  width: 80%;
+  max-width: 600px;
+  text-align: center;
+  margin: auto;
+  margin-top: 200px;
+  border: #0056b3 3px solid;
+  margin-bottom: 200px;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 20px;
+}
+
+#question {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.choices-list {
+  list-style: none;
+  padding: 0;
+}
+
+.choices-list li {
+  margin-bottom: 10px;
+  cursor: pointer;
+  color: #007bff;
+  transition: color 0.3s ease;
+}
+
+.choices-list li:hover {
+  color: #0056b3;
+}
+
+.next-question-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.next-question-btn:hover {
+  background-color: #0056b3;
+}
+
+.score {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #333;
+}
+
+.view-score-btn {
+  margin: auto;
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.view-score-btn:hover {
+  background-color: #218838;
+}
+
+#button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  font-size: 1.5rem;
+  color: #000000;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 2px solid #000000;
+  background: #fefefe;
+  box-shadow: 3px 3px #000000;
+  cursor: pointer;
+  margin: 35px 0;
+}
+#button a{
+  text-decoration: none;
+}
+
+#button:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}

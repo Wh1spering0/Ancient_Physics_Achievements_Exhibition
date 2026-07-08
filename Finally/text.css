@@ -1,0 +1,276 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 楷体, sans-serif;
+}
+/* 基本样式 */
+body {
+  background-image: url("images/bg.png");
+}
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* 设置header的基本样式 */
+header {
+    background-color: #1f1717;
+    color: white;
+    padding: 15px 20px;
+}
+
+/* 使用Flexbox布局导航栏 */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+}
+
+nav ul li {
+    padding: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: rgb(249, 249, 249);
+    font-size: 20px;
+}
+
+@media (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    nav ul li {
+        text-align: center;
+        padding: 10px 0;
+    }
+}
+
+#musicbutton {
+    position: flex;
+    font-size: 1.5rem;
+    color: #000000;
+    text-transform: uppercase;
+    border-radius: 10px;
+    border: 2px solid #000000;
+    background: #fefefe;
+    box-shadow: 3px 3px #000000;
+    cursor: pointer;
+  }
+  #musicbutton a{
+    text-decoration: none;
+  }
+  
+  #musicbutton:active {
+    box-shadow: none;
+    transform: translate(3px, 3px);
+  }
+
+/* ===========================图片展示 */
+  
+  .container{
+    padding: px 0;
+    width: 1140px;
+  }
+  
+  .gallery-wrap {
+    display: flex;
+    flex-direction: row;
+    width:150%;
+    height: 70vh;
+
+  }
+  
+  .item {
+    flex: 1;
+    height: 100%;
+    background-position: center;
+    background-size: cover;
+    background-repeat: none;
+    transition: flex 0.8s ease;
+    border-radius: 40px;
+    margin: 20px 5px ;
+    &:hover{
+      flex: 7;
+    }
+  }
+
+
+header {
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #010000;
+    font-size: 40px;
+    margin-top: 40px;
+    text-align: center; /* 添加这一行来使文本居中 */
+}
+
+header h1 {
+    color: #010000;
+    font-size: 40px ;
+}
+
+.content {
+    width: 60%;
+    margin: 0 auto;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.content h2 {
+    color: #4a2d2d;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.content p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+footer {
+    font-size: 16px;
+    color: #666;
+    text-align: center;
+    line-height: 1.5;
+}
+ 
+footer p {
+    margin-bottom: 5px;
+    
+}
+
+ /* 设置占位符的字体大小 */
+ .controls textarea::placeholder {
+    font-size: 20px;
+    color: #aaa; /* 可以根据需要调整占位符的颜色 */
+}
+
+/* 设置textarea的字体大小 */
+.controls textarea {
+    font-size: 20px;
+}
+
+/* 设置评论列表项的字体大小 */
+#comment-list li {
+    font-size: 20px;
+}
+
+
+.container2{
+    margin-top: 60px;
+    padding: 20px; /* 内边距 */
+    border-radius: 8px; /* 圆角边框 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 阴影效果 */
+}
+.container2 h1,.container2 h2,h1+div{
+    text-align: center;
+}
+        /* 控制区域样式 */
+.controls {
+    margin-bottom: 20px; /* 与评论区之间的间距 */
+}
+
+/* 文本区域样式 */
+#area {
+  width: 70%;
+  margin-top: 15px;
+  margin-bottom: 15px; /* 发布按钮与文本区域之间的间距 */
+}
+
+/* 发布按钮样式 */
+#send {
+    bottom: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    color: #000000;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 2px solid #000000;
+    background: #fefefe;
+    box-shadow: 3px 3px #000000;
+    cursor: pointer;
+    margin: 35px 0;
+}
+
+#send:active{
+    box-shadow: none;
+    transform: translate(3px, 3px);
+}
+
+#send:hover {
+    background-color: #91b5db; /* 鼠标悬停时的按钮背景颜色 */
+}
+
+/* 评论区容器样式 */
+.comment-section {
+    margin-top: px; /* 与上方元素的间距 */
+}
+
+/* 评论区列表样式 */
+#comment-list {
+    list-style: none; /* 去除列表点 */
+    padding: 0;
+}
+
+/* 评论区容器样式 */
+.comment-section {
+    width:100%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    background-color: #EFC3CA;
+    margin-bottom: 20px;
+}
+ /* 评论列表样式 */
+.comment-section ul {
+    list-style-type: none;
+    padding: 0;
+}
+/* 评论列表项样式 */
+.comment-section ul li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 10px;
+}
+ /* 评论列表项中的用户名和评论内容样式 */
+.comment-content {
+    flex: 1;
+}
+/* 评论列表项中的用户名样式 */
+ strong {
+    color: #CC6CE7;
+}
+/* 评论列表项中的评论内容样式 */
+ span {
+    color: #000000;
+    /*white-space: normal;*/ /* 设置文本自动换行 */
+    display: inline-block; /* 使其可以设置宽度等属性，并且在一行内按设置宽度显示 */
+    text-align: left;
+}
+/* 评论列表项中的时间样式 */
+.comment-time {
+    color: #060270;
+    font-size: 0.8em;
+    margin-left: 10px;
+}
+
